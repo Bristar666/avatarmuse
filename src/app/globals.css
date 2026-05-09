@@ -1,0 +1,316 @@
+@import "tailwindcss";
+
+:root {
+  --background: #030303;
+  --foreground: #f4f4f5;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  content: "";
+  background:
+    radial-gradient(circle at 14% 6%, rgba(224, 242, 254, 0.12), transparent 24rem),
+    radial-gradient(circle at 82% 8%, rgba(196, 181, 253, 0.13), transparent 28rem),
+    radial-gradient(circle at 76% 78%, rgba(251, 191, 36, 0.09), transparent 32rem),
+    radial-gradient(circle at 8% 84%, rgba(45, 212, 191, 0.12), transparent 30rem),
+    radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, 0.035), transparent 40rem),
+    linear-gradient(135deg, #030305 0%, #0b1018 34%, #15131f 62%, #030303 100%);
+}
+
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  opacity: 0.22;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.12) 0.7px, transparent 0.7px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    3px 3px;
+  mix-blend-mode: soft-light;
+}
+
+::selection {
+  background: rgba(45, 212, 191, 0.35);
+  color: #ffffff;
+}
+
+.ambient-bg {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 34rem),
+    linear-gradient(120deg, rgba(20, 184, 166, 0.024), transparent 36%),
+    linear-gradient(250deg, rgba(196, 181, 253, 0.028), transparent 40%),
+    rgba(3, 3, 3, 0.2);
+}
+
+.soft-noise {
+  position: relative;
+  isolation: isolate;
+}
+
+.soft-noise::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  opacity: 0.18;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.22) 0.6px, transparent 0.6px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.035), transparent 42%);
+  background-size:
+    4px 4px,
+    100% 100%;
+  mix-blend-mode: soft-light;
+}
+
+.glass-shell,
+.glass-panel,
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(207, 250, 254, 0.14);
+  border-radius: 8px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.035) 42%, rgba(125, 211, 252, 0.035)),
+    rgba(12, 16, 24, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 1px 0 0 rgba(255, 255, 255, 0.065),
+    inset 0 -18px 36px rgba(0, 0, 0, 0.1),
+    0 18px 58px rgba(0, 0, 0, 0.34),
+    0 0 34px rgba(45, 212, 191, 0.025);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+}
+
+.glass-shell::before,
+.glass-panel::before,
+.glass-card::before,
+.glass-input::before,
+.glass-key::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.045) 24%, transparent 48%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 34%);
+  opacity: 0.72;
+}
+
+.glass-shell::after,
+.glass-panel::after,
+.glass-card::after,
+.poster-glass::after {
+  position: absolute;
+  inset: 1px;
+  pointer-events: none;
+  content: "";
+  border-radius: inherit;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.1),
+    inset -1px -1px 0 rgba(45, 212, 191, 0.035);
+}
+
+.glass-shell {
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025) 48%, rgba(45, 212, 191, 0.032)),
+    rgba(10, 14, 21, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -20px 42px rgba(0, 0, 0, 0.1),
+    0 24px 82px rgba(0, 0, 0, 0.38),
+    0 0 44px rgba(125, 211, 252, 0.03);
+}
+
+.glass-card {
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    background 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(210, 250, 245, 0.28);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.045) 42%, rgba(125, 211, 252, 0.048)),
+    rgba(15, 19, 27, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -16px 32px rgba(0, 0, 0, 0.08),
+    0 22px 64px rgba(0, 0, 0, 0.36),
+    0 0 28px rgba(45, 212, 191, 0.07);
+}
+
+.glass-key,
+.glass-button {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(207, 250, 254, 0.24);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.07)),
+    rgba(255, 255, 255, 0.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.54),
+    inset 0 -11px 20px rgba(0, 0, 0, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+    0 1px 0 rgba(255, 255, 255, 0.08),
+    0 7px 0 rgba(0, 0, 0, 0.16),
+    0 18px 34px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    filter 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.glass-key:hover,
+.glass-button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  border-color: rgba(255, 255, 255, 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -10px 20px rgba(0, 0, 0, 0.1),
+    0 8px 0 rgba(0, 0, 0, 0.15),
+    0 20px 42px rgba(0, 0, 0, 0.3),
+    0 0 22px rgba(103, 232, 249, 0.075);
+}
+
+.glass-key:active,
+.glass-button:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 3px 14px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 4px 0 rgba(0, 0, 0, 0.2),
+    0 12px 24px rgba(0, 0, 0, 0.28);
+}
+
+.glass-input {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(207, 250, 254, 0.14);
+  border-radius: 8px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.03) 54%, rgba(45, 212, 191, 0.028)),
+    rgba(10, 14, 21, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -12px 26px rgba(0, 0, 0, 0.1),
+    0 12px 32px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.glass-input:focus,
+.glass-input:focus-within {
+  border-color: rgba(165, 243, 252, 0.42);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.04) 54%, rgba(45, 212, 191, 0.04)),
+    rgba(12, 17, 24, 0.46);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 0 3px rgba(45, 212, 191, 0.07),
+    0 16px 42px rgba(0, 0, 0, 0.28),
+    0 0 26px rgba(45, 212, 191, 0.08);
+}
+
+.poster-glass {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(207, 250, 254, 0.15);
+  border-radius: 6px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03) 48%, rgba(255, 255, 255, 0.045)),
+    rgba(9, 13, 19, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -12px 26px rgba(0, 0, 0, 0.1),
+    0 14px 34px rgba(0, 0, 0, 0.28),
+    0 0 18px rgba(125, 211, 252, 0.035);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.poster-glass:hover {
+  border-color: rgba(165, 243, 252, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -12px 26px rgba(0, 0, 0, 0.08),
+    0 18px 42px rgba(0, 0, 0, 0.3),
+    0 0 24px rgba(45, 212, 191, 0.07);
+}
+
+.edge-glow {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 0 1px rgba(165, 243, 252, 0.16),
+    0 0 28px rgba(45, 212, 191, 0.1),
+    0 0 42px rgba(196, 181, 253, 0.055);
+}
+
+.avatar-poster {
+  position: relative;
+  overflow: hidden;
+}
+
+.avatar-poster::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.14), transparent 28%, rgba(0, 0, 0, 0.08)),
+    radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.16), transparent 7rem),
+    radial-gradient(ellipse at 50% 72%, rgba(0, 0, 0, 0.24), transparent 10rem);
+}
+
+.avatar-poster::after {
+  position: absolute;
+  inset: 1rem;
+  pointer-events: none;
+  content: "";
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 26px rgba(255, 255, 255, 0.045);
+}
